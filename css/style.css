@@ -223,7 +223,6 @@ a:focus-visible {
 .hero h1 span {
   display: inline-block;
   margin-top: 0.12em;
-  color: var(--color-coral);
 }
 
 .hero__bottom {
