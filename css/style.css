@@ -1030,7 +1030,7 @@ a:focus-visible {
   .hero-portrait {
     width: 75%;
     max-width: 22rem;
-    align-self: flex-end;
+    align-self: center;
   }
 
   .intro-section {

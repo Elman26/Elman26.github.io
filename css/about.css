@@ -521,11 +521,6 @@
   animation: student-breathe 2.4s ease-in-out infinite;
 }
 
-.student-shadow {
-  fill: #546346;
-  opacity: 0.35;
-}
-
 .student-backpack {
   fill: #496b62;
   stroke: #2f4d45;
