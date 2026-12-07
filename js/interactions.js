@@ -27,11 +27,82 @@
     elements.kicker.textContent = stall.kicker;
     elements.title.textContent = stall.title;
     elements.content.innerHTML = stall.content;
+    if (stallId === "hobbies") {
+      elements.content.querySelector('[data-hobby-section="music"]').classList.add("is-visible");
+    }
     elements.notice.textContent = "";
+    initializePanelInteractions();
+    animateScore();
     if (focusCard) elements.title.focus();
 
     setFeedback(`Walking to ${stall.title}...`);
     game.character.walkTo(stall.position, stallId);
+  }
+
+  function initializePanelInteractions() {
+    elements.content.querySelectorAll("[data-skill-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const detail = elements.content.querySelector(
+          `[data-skill-detail="${button.dataset.skillToggle}"]`
+        );
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        detail.hidden = isExpanded;
+        button.classList.toggle("is-open", !isExpanded);
+        button.querySelector(".skill-tile__prompt").textContent = isExpanded
+          ? "EXPLORE +"
+          : "CLOSE -";
+      });
+    });
+
+    elements.content.querySelectorAll("[data-hobby-toggle]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = button.closest("[data-hobby-section]");
+        const description = elements.content.querySelector(
+          `[data-hobby-description="${button.dataset.hobbyToggle}"]`
+        );
+        const isExpanded = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!isExpanded));
+        description.hidden = isExpanded;
+        section.classList.toggle("is-open", !isExpanded);
+        button.querySelector("[data-hobby-hint]").textContent = isExpanded
+          ? "TAP TO REVEAL"
+          : "TAP TO HIDE";
+      });
+    });
+
+    elements.content.querySelectorAll("[data-goal-stop]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.getAttribute("aria-pressed") === "true";
+        elements.content.querySelectorAll("[data-goal-stop]").forEach((stop) => {
+          stop.setAttribute("aria-pressed", "false");
+        });
+        button.setAttribute("aria-pressed", String(!selected));
+      });
+    });
+  }
+
+  function animateScore() {
+    const score = elements.content.querySelector("[data-score-target]");
+    if (!score) return;
+
+    const target = Number(score.dataset.scoreTarget);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      score.textContent = target.toFixed(1);
+      return;
+    }
+
+    const startTime = performance.now();
+    const duration = 900;
+    function updateScore(now) {
+      if (!score.isConnected) return;
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      score.textContent = (target * eased).toFixed(1);
+      if (progress < 1) window.requestAnimationFrame(updateScore);
+    }
+    window.requestAnimationFrame(updateScore);
   }
 
   function arrive(stallId) {

@@ -1,10 +1,10 @@
 # Elman Abasov — Personal Portfolio
 
-A static portfolio for Elman Abasov, a first-year Mathematics student at ADA
-University. It includes a minimal home page, an interactive single-screen
-campus adventure on the About page, and three university projects with supplied
-images and video links. Unprovided personal details remain clearly marked as
-placeholders.
+A static portfolio for Elman Abasov, a Mathematics student at ADA University.
+It includes a minimal home page, an interactive single-screen campus adventure
+on the About page, and three university projects with supplied images and video
+links. The About adventure presents Elman's supplied education, skills,
+languages, hobbies, and future goals.
 
 ## Technologies
 
@@ -70,14 +70,13 @@ user-site URL below after Pages is enabled and a deployment succeeds:
 - Website: `https://elman26.github.io/` (pending deployment)
 - Public repository: <https://github.com/Elman26/Elman26.github.io>
 
-## Completing the placeholders
+## Personal information
 
-- Add Elman's own background, skills, languages, hobbies, and future goals to
-  `js/stalls.js`.
-- Replace the project content placeholders only with verified descriptions and
-  materials.
-- Avoid adding unverified biographical details, achievements, results, or
-  experience claims.
+- About-page content is organized by stall in `js/stalls.js`.
+- Contact details that have not been supplied remain placeholders. Add only
+  personal information that has been verified.
+- Replace any remaining project content placeholders only with verified
+  descriptions and materials.
 
 ## SITE 1101 submission checklist
 
