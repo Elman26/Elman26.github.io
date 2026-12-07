@@ -1,10 +1,10 @@
 # Elman Abasov — Personal Portfolio
 
-A static, editorial-style portfolio for Elman Abasov, a first-year Mathematics
-student at ADA University. The site introduces Elman's educational journey,
-interests in mathematics and technology, and three university project spaces.
-Personal biography and project details are intentionally marked as placeholders.
-The supplied profile portrait and one image for each project are included.
+A static portfolio for Elman Abasov, a first-year Mathematics student at ADA
+University. It includes a minimal home page, an interactive single-screen
+campus adventure on the About page, and three university projects with supplied
+images and video links. Unprovided personal details remain clearly marked as
+placeholders.
 
 ## Technologies
 
@@ -21,7 +21,7 @@ system-font fallbacks are provided.
 ```text
 .
 ├── index.html          # Home
-├── about.html          # Five-chapter interactive journey
+├── about.html          # Playable campus adventure
 ├── projects.html       # University project descriptions and video links
 ├── images/
 │   ├── Me.PNG
@@ -30,17 +30,21 @@ system-font fallbacks are provided.
 │   └── Robotics.PNG
 ├── css/
 │   ├── style.css       # Shared design system, navigation, and footer
-│   ├── about.css       # About page and journey layouts
+│   ├── about.css       # Campus game scene, responsive layout, and animation
 │   └── projects.css    # Projects page layouts
 └── js/
     ├── main.js         # Responsive navigation and current year
-    └── about.js        # Chapter navigation, progress, and timeline reveal
+    ├── stalls.js       # Verified personal facts and explicit placeholders
+    ├── character.js    # Character movement and stall auto-walking
+    ├── interactions.js # Keyboard, pointer, touch, and stall-card behavior
+    └── game.js         # Animation loop, camera, and exploration progress
 ```
 
 ## Run locally
 
-Open `index.html` in a browser. For local HTTP preview, run a static file server
-from the project root, for example:
+Open `index.html` in a browser. The site uses local files only for its images
+and game artwork; the About page's game also works offline. For local HTTP
+preview, run a static file server from the project root, for example:
 
 ```sh
 python -m http.server 8000
@@ -68,9 +72,10 @@ user-site URL below after Pages is enabled and a deployment succeeds:
 
 ## Completing the placeholders
 
-- Add Elman's own background and future goals on the About page.
-- One supplied image is shown for each project; add more photographs if
-  needed.
+- Add Elman's own background, skills, languages, hobbies, and future goals to
+  `js/stalls.js`.
+- Replace the project content placeholders only with verified descriptions and
+  materials.
 - Avoid adding unverified biographical details, achievements, results, or
   experience claims.
 
