@@ -151,8 +151,7 @@ a:focus-visible {
 .hero__topline,
 .hero__location,
 .section-marker,
-.portrait-placeholder figcaption,
-.portrait-placeholder__label,
+.hero-portrait figcaption,
 .hero__scroll,
 .education-details__year,
 .math-graphic__caption,
@@ -300,123 +299,66 @@ a:focus-visible {
   color: var(--color-ivory);
 }
 
-.portrait-placeholder {
+.hero-portrait {
   width: 100%;
   max-width: 26rem;
   justify-self: end;
   margin: 0;
 }
 
-.portrait-placeholder__frame {
+.hero-portrait__frame {
   position: relative;
-  display: grid;
-  min-height: clamp(19rem, 39vw, 32rem);
+  aspect-ratio: 1320 / 2868;
   overflow: hidden;
-  place-items: center;
-  background-color: var(--color-sage);
-  background-image: linear-gradient(90deg, rgb(23 23 23 / 6%) 1px, transparent 1px),
-    linear-gradient(rgb(23 23 23 / 6%) 1px, transparent 1px);
-  background-size: 2.5rem 2.5rem;
+  background-color: var(--color-ink);
 }
 
-.portrait-placeholder__frame::before,
-.portrait-placeholder__frame::after {
+.hero-portrait__image {
   position: absolute;
-  width: 72%;
-  aspect-ratio: 1;
-  border: 1px solid rgb(23 23 23 / 25%);
-  border-radius: 50%;
-  content: "";
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
-.portrait-placeholder__frame::after {
-  width: 50%;
-}
-
-.portrait-placeholder__corner {
+.hero-portrait__corner {
   position: absolute;
   z-index: 1;
   width: 1rem;
   height: 1rem;
-  border-color: var(--color-ink);
+  border-color: var(--color-ivory);
 }
 
-.portrait-placeholder__corner--tl {
+.hero-portrait__corner--tl {
   top: 1rem;
   left: 1rem;
   border-top: 1px solid;
   border-left: 1px solid;
 }
 
-.portrait-placeholder__corner--tr {
+.hero-portrait__corner--tr {
   top: 1rem;
   right: 1rem;
   border-top: 1px solid;
   border-right: 1px solid;
 }
 
-.portrait-placeholder__corner--bl {
+.hero-portrait__corner--bl {
   bottom: 1rem;
   left: 1rem;
   border-bottom: 1px solid;
   border-left: 1px solid;
 }
 
-.portrait-placeholder__corner--br {
+.hero-portrait__corner--br {
   right: 1rem;
   bottom: 1rem;
   border-right: 1px solid;
   border-bottom: 1px solid;
 }
 
-.portrait-placeholder__orbit {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 90%;
-  height: 34%;
-  border: 1px solid rgb(23 23 23 / 40%);
-  border-radius: 50%;
-  transform: translate(-50%, -50%) rotate(-38deg);
-}
-
-.portrait-placeholder__orbit--two {
-  transform: translate(-50%, -50%) rotate(38deg);
-}
-
-.portrait-placeholder__mark {
-  z-index: 1;
-  font-family: var(--font-display);
-  font-size: clamp(4rem, 9vw, 7rem);
-  font-weight: 600;
-  letter-spacing: -0.12em;
-}
-
-.portrait-placeholder__add {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 2.2rem;
-  height: 2.2rem;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--color-coral);
-  font-size: 1.4rem;
-  place-items: center;
-}
-
-.portrait-placeholder__label {
-  position: absolute;
-  right: 1.5rem;
-  bottom: 1.6rem;
-  line-height: 1.65;
-  text-align: right;
-}
-
-.portrait-placeholder figcaption {
+.hero-portrait figcaption {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
@@ -1168,14 +1110,10 @@ a:focus-visible {
     flex-wrap: wrap;
   }
 
-  .portrait-placeholder {
+  .hero-portrait {
     width: 75%;
     max-width: 22rem;
     align-self: flex-end;
-  }
-
-  .portrait-placeholder__frame {
-    min-height: 19rem;
   }
 
   .hero__scroll {

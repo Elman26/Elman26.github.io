@@ -3,8 +3,8 @@
 A static, editorial-style portfolio for Elman Abasov, a first-year Mathematics
 student at ADA University. The site introduces Elman's educational journey,
 interests in mathematics and technology, and three university project spaces.
-Personal biography and project details are intentionally marked as placeholders
-until the real information and photographs are available.
+Personal biography and project details are intentionally marked as placeholders.
+The supplied profile portrait and one image for each project are included.
 
 ## Technologies
 
@@ -23,6 +23,11 @@ system-font fallbacks are provided.
 ├── index.html          # Home
 ├── about.html          # Five-chapter interactive journey
 ├── projects.html       # University project placeholders
+├── images/
+│   ├── Me.PNG
+│   ├── Logic Gates.PNG
+│   ├── Hour of AI.PNG
+│   └── Robotics.PNG
 ├── css/
 │   ├── style.css       # Shared design system, navigation, and footer
 │   ├── about.css       # About page and journey layouts
@@ -63,10 +68,10 @@ user-site URL below after Pages is enabled and a deployment succeeds:
 
 ## Completing the placeholders
 
-- Replace the profile-photo placeholder with Elman's own chosen photograph.
 - Add Elman's own background and future goals on the About page.
 - For each project, provide its description, objectives, technologies,
-  contribution, photographs, and any optional external link.
+  contribution, and any optional external link. One supplied image is shown
+  for each project; add more photographs if needed.
 - Avoid adding unverified biographical details, achievements, results, or
   experience claims.
 
