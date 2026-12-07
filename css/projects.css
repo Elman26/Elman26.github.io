@@ -27,6 +27,7 @@
 
 .projects-hero h1 {
   margin: 0 0 0 -0.07em;
+  color: var(--color-coral);
   font-family: var(--font-display);
   font-size: clamp(6rem, 15vw, 13rem);
   font-weight: 500;
@@ -34,16 +35,14 @@
   line-height: 0.75;
 }
 
-.projects-hero h1 span {
-  color: var(--color-coral);
-}
-
 .projects-hero__body > p {
   max-width: 20rem;
-  margin: 0 0 0.3rem;
-  color: #555;
-  font-size: 0.88rem;
-  line-height: 1.8;
+  margin: 0 0 0.45rem;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+  font-weight: 650;
+  line-height: 1.35;
 }
 
 .projects-index {
@@ -61,7 +60,8 @@
   align-items: center;
   gap: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.56rem;
+  font-size: 0.78rem;
+  font-weight: 500;
   text-decoration: none;
   transition: color 180ms ease;
 }
