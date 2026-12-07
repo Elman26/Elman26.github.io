@@ -98,7 +98,7 @@
 
 .project-entry__topline {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   padding-bottom: 1rem;
   border-bottom: 1px solid rgb(23 23 23 / 24%);
@@ -113,11 +113,6 @@
 
 .project-entry__type {
   text-align: center;
-}
-
-.project-entry__status {
-  color: var(--color-grey);
-  text-align: right;
 }
 
 .project-entry__layout {
@@ -221,7 +216,6 @@
 }
 
 .project-entry--two .project-entry__content > .eyebrow,
-.project-entry--two .project-entry__status,
 .project-entry--two .project-entry__description {
   color: #aaa79f;
 }

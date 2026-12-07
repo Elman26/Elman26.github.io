@@ -22,7 +22,7 @@ system-font fallbacks are provided.
 .
 ├── index.html          # Home
 ├── about.html          # Five-chapter interactive journey
-├── projects.html       # University project placeholders
+├── projects.html       # University project descriptions and video links
 ├── images/
 │   ├── Me.PNG
 │   ├── Logic Gates.PNG
@@ -69,8 +69,8 @@ user-site URL below after Pages is enabled and a deployment succeeds:
 ## Completing the placeholders
 
 - Add Elman's own background and future goals on the About page.
-- Add the description for each project when it is ready. One supplied image is
-  shown for each project; add more photographs if needed.
+- One supplied image is shown for each project; add more photographs if
+  needed.
 - Avoid adding unverified biographical details, achievements, results, or
   experience claims.
 
