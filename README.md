@@ -69,9 +69,8 @@ user-site URL below after Pages is enabled and a deployment succeeds:
 ## Completing the placeholders
 
 - Add Elman's own background and future goals on the About page.
-- For each project, provide its description, objectives, technologies,
-  contribution, and any optional external link. One supplied image is shown
-  for each project; add more photographs if needed.
+- Add the description for each project when it is ready. One supplied image is
+  shown for each project; add more photographs if needed.
 - Avoid adding unverified biographical details, achievements, results, or
   experience claims.
 
