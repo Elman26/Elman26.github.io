@@ -6,6 +6,7 @@
     inputDirection: 0,
     target: null,
     onArrival: null,
+    manualMovement: false,
     minX: 36,
     maxX: 1364,
     speed: 185
@@ -23,6 +24,7 @@
 
   function move(direction) {
     state.target = null;
+    state.manualMovement = true;
     state.inputDirection = Math.sign(direction);
     if (state.inputDirection) state.direction = state.inputDirection;
     render();
@@ -34,6 +36,7 @@
   }
 
   function walkTo(position, stallId) {
+    state.manualMovement = false;
     const targetX = Math.max(state.minX, Math.min(state.maxX, position));
     state.inputDirection = 0;
     if (Math.abs(state.x - targetX) < 1) {

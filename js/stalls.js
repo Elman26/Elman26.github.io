@@ -5,7 +5,7 @@
       number: "01",
       kicker: "CHAPTER 01 / EDUCATION",
       title: "My academic journey",
-      position: 140,
+      position: 105,
       content: `
         <p class="panel-intro">My path from secondary school to studying mathematics at ADA University.</p>
         <ol class="academic-timeline" aria-label="Academic journey">
@@ -42,7 +42,7 @@
       number: "02",
       kicker: "CHAPTER 02 / SKILLS",
       title: "How I think & connect",
-      position: 410,
+      position: 375,
       content: `
         <p class="panel-intro">Select a skill to see how it shows up in my university life.</p>
         <div class="skill-explorer">
@@ -77,7 +77,7 @@
       number: "03",
       kicker: "CHAPTER 03 / LANGUAGES",
       title: "Languages I speak",
-      position: 680,
+      position: 645,
       content: `
         <p class="panel-intro">Spoken languages and programming experience, shown separately.</p>
         <section class="spoken-languages" aria-labelledby="spoken-languages-title">
@@ -127,7 +127,7 @@
       number: "04",
       kicker: "CHAPTER 04 / HOBBIES",
       title: "What I enjoy",
-      position: 950,
+      position: 915,
       content: `
         <p class="panel-intro">Choose an object to hear about what I enjoy outside class.</p>
         <div class="hobby-explorer">
@@ -177,7 +177,7 @@
       number: "05",
       kicker: "CHAPTER 05 / WHAT'S NEXT?",
       title: "The road ahead",
-      position: 1220,
+      position: 1185,
       content: `
         <p class="panel-intro">Four destinations I want to work toward, one step at a time.</p>
         <div class="goals-roadmap" role="group" aria-label="Four connected future goals">

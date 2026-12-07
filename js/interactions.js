@@ -14,13 +14,16 @@
     selectedStallId = null;
   }
 
-  function visit(stallId, focusCard) {
+  function openPanel(stallId, focusCard) {
     const stall = stallsById.get(stallId);
     if (!stall) return;
 
     selectedStallId = stallId;
     elements.stalls.forEach((stallElement) => {
       stallElement.classList.toggle("is-active", stallElement.dataset.stallId === stallId);
+      if (stallElement.dataset.stallId === stallId) {
+        stallElement.classList.add("is-arrived");
+      }
     });
     elements.emptyPanel.hidden = true;
     elements.card.hidden = false;
@@ -34,7 +37,19 @@
     initializePanelInteractions();
     animateScore();
     if (focusCard) elements.title.focus();
+  }
 
+  function resetPanel() {
+    elements.card.hidden = true;
+    elements.emptyPanel.hidden = false;
+    clearRouteHighlight();
+  }
+
+  function visit(stallId, focusCard) {
+    const stall = stallsById.get(stallId);
+    if (!stall) return;
+
+    openPanel(stallId, focusCard);
     setFeedback(`Walking to ${stall.title}...`);
     game.character.walkTo(stall.position, stallId);
   }
@@ -165,7 +180,7 @@
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const activeElement = document.activeElement;
       const isInteractive = activeElement && activeElement.closest(
-        "a, button, input, textarea, select, [contenteditable='true']"
+        "a, input, textarea, select, [contenteditable='true']"
       );
       if (isInteractive) return;
 
@@ -185,8 +200,7 @@
     });
 
     document.querySelector("[data-card-close]").addEventListener("click", () => {
-      elements.card.hidden = true;
-      elements.emptyPanel.hidden = false;
+      resetPanel();
       if (selectedStallId) {
         const selected = elements.stalls.find((item) => item.dataset.stallId === selectedStallId);
         if (selected) selected.focus();
@@ -195,4 +209,6 @@
   }
 
   game.interactions = { initialize, visit, arrive, setFeedback, elements: function () { return elements; } };
+  game.interactions.openPanel = openPanel;
+  game.interactions.resetPanel = resetPanel;
 })();

@@ -9,6 +9,12 @@
   const completionMessage = document.querySelector("[data-completion-message]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let lastFrameTime = 0;
+  let activeTriggerZone = null;
+  const triggerZones = game.stalls.map((stall) => ({
+    id: stall.id,
+    left: stall.position - 50,
+    right: stall.position + 50
+  }));
 
   function updateProgress(stallId) {
     if (exploredStalls.has(stallId)) return;
@@ -40,11 +46,38 @@
     world.style.transform = `translateX(${offset.toFixed(2)}px)`;
   }
 
+  function updateTriggerZones() {
+    if (!game.character.state.manualMovement) return;
+
+    const characterX = game.character.state.x;
+    const matchedZone = triggerZones.find(
+      (zone) => characterX >= zone.left && characterX <= zone.right
+    );
+    if (matchedZone) {
+      if (activeTriggerZone !== matchedZone.id) {
+        activeTriggerZone = matchedZone.id;
+        game.interactions.openPanel(matchedZone.id, false);
+        game.interactions.setFeedback(
+          `${game.stalls.find((stall) => stall.id === matchedZone.id).title} stall activated.`
+        );
+        updateProgress(matchedZone.id);
+      }
+      return;
+    }
+
+    if (activeTriggerZone !== null) {
+      activeTriggerZone = null;
+      game.interactions.resetPanel();
+      game.interactions.setFeedback("Explore the path to find another stall.");
+    }
+  }
+
   function frame(timestamp) {
     if (!lastFrameTime) lastFrameTime = timestamp;
     const delta = Math.min((timestamp - lastFrameTime) / 1000, 0.05);
     lastFrameTime = timestamp;
     game.character.update(delta);
+    updateTriggerZones();
     updateCamera();
     window.requestAnimationFrame(frame);
   }
