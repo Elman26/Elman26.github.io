@@ -88,13 +88,13 @@
 .game-board {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(17rem, 25vw, 22rem);
+  grid-template-columns: minmax(0, 1fr) clamp(19rem, 27vw, 24rem);
   gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 @media (min-width: 1280px) {
   .game-board {
-    grid-template-columns: minmax(0, 1fr) clamp(24rem, 31vw, 28rem);
+    grid-template-columns: minmax(0, 1fr) clamp(26rem, 33vw, 31rem);
   }
 }
 
@@ -640,6 +640,7 @@
 .stall-panel {
   position: relative;
   min-height: 0;
+  height: auto;
   aspect-ratio: 1;
   padding: clamp(1.25rem, 2.4vw, 2rem);
   border: 1px solid rgb(23 23 23 / 12%);
@@ -1578,29 +1579,41 @@
   }
 }
 
+@media (min-width: 1280px) and (min-height: 851px) {
+  .stall-panel {
+    height: clamp(28rem, 32vw, 29rem);
+    aspect-ratio: auto;
+  }
+}
+
 @media (max-width: 900px) {
   .game-board {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .campus-stage {
+    order: 1;
     height: clamp(17rem, 40vw, 22rem);
     aspect-ratio: auto;
   }
 
+  .game-controls {
+    order: 2;
+  }
+
   .stall-panel {
-    position: absolute;
-    z-index: 3;
-    top: 0.75rem;
-    right: 0.75rem;
-    width: min(22rem, 45%);
-    height: 57%;
+    position: relative;
+    order: 3;
+    width: 100%;
+    height: auto;
     min-height: 0;
-    overflow: hidden;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    pointer-events: none;
+    aspect-ratio: auto;
+    padding: 1.25rem;
+    border: 1px solid rgb(23 23 23 / 12%);
+    background: #e9e3d7;
+    pointer-events: auto;
   }
 
   .stall-panel__empty {
@@ -1608,17 +1621,11 @@
   }
 
   .stall-card {
-    height: 100%;
-    padding: 1rem;
-    border: 1px solid rgb(23 23 23 / 12%);
-    border-radius: 0.2rem;
-    background: rgb(243 239 230 / 96%);
-    box-shadow: 0 0.5rem 1.2rem rgb(23 23 23 / 16%);
-    pointer-events: auto;
+    height: auto;
   }
 
   .stall-card__content {
-    max-height: min(22vh, 12rem);
+    max-height: none;
   }
 
   .game-progress {
@@ -1724,7 +1731,7 @@
   }
 
   .game-board {
-    display: block;
+    display: flex;
   }
 
   .campus-stage {
@@ -1801,34 +1808,17 @@
   }
 
   .stall-panel {
-    position: absolute;
-    z-index: 3;
-    top: 0.55rem;
-    right: 0.55rem;
-    width: min(19rem, 73%);
-    height: auto;
-    max-height: 55%;
-    min-height: 0;
-    overflow: hidden;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    pointer-events: none;
-  }
-
-  .stall-panel__empty {
-    display: none;
+    padding: 1rem;
   }
 
   .stall-card {
     height: auto;
-    max-height: 100%;
-    padding: 0.85rem 0.95rem 0.7rem;
-    border: 1px solid rgb(23 23 23 / 12%);
-    border-radius: 0.2rem;
-    background: rgb(243 239 230 / 96%);
-    box-shadow: 0 0.5rem 1.2rem rgb(23 23 23 / 16%);
-    pointer-events: auto;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   .stall-card__header {
@@ -1851,7 +1841,8 @@
 
   .stall-card__content {
     flex: none;
-    max-height: 30svh;
+    max-height: none;
+    overflow: visible;
     padding-top: 0.55rem;
   }
 
